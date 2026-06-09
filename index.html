@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siala Maluca — Training Center</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0B0B0B;
+    --surface: #111111;
+    --surface2: #161616;
+    --border: rgba(255,255,255,0.07);
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --white: #F5F4F0;
+    --muted: rgba(245,244,240,0.45);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* --- TYPOGRAPHY --- */
+  .display {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.02em;
+    line-height: 0.92;
+  }
+  .condensed {
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  /* --- GRAIN OVERLAY --- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.022;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* --- NAVBAR --- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(11,11,11,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+  }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .btn-nav {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+  .btn-nav:hover { background: var(--gold); color: var(--black); }
+
+  /* --- HERO --- */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&q=80');
+    background-size: cover;
+    background-position: center 30%;
+    transform: scale(1.05);
+    animation: heroZoom 12s ease-out forwards;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.0); }
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(11,11,11,0.35) 0%,
+      rgba(11,11,11,0.2) 40%,
+      rgba(11,11,11,0.85) 80%,
+      rgba(11,11,11,1) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 8rem 4rem 7rem;
+    max-width: 900px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards 0.4s;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7.5vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(245,244,240,0.65);
+    letter-spacing: 0.02em;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    line-height: 1.65;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+  .btn-primary {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: white;
+    transform: translateX(-101%);
+    transition: transform 0.3s;
+    mix-blend-mode: overlay;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-secondary {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(245,244,240,0.3);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--white);
+    background: rgba(245,244,240,0.05);
+  }
+
+  /* Trust badges */
+  .trust-badges {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .badge-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .badge-divider {
+    width: 1px;
+    background: var(--border);
+    align-self: stretch;
+  }
+
+  /* Hero scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 3rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.2s;
+  }
+  .scroll-indicator span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-lr;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* --- SECTIONS COMMON --- */
+  section { position: relative; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  /* --- BENEFITS --- */
+  .benefits { padding: 8rem 4rem; }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 4rem;
+    background: var(--border);
+  }
+  .benefit-card {
+    background: var(--surface);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.35s;
+  }
+  .benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .benefit-card:hover { background: var(--surface2); }
+  .benefit-card:hover::before { opacity: 1; }
+  .benefit-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    display: block;
+    filter: grayscale(0.2);
+    transition: transform 0.35s;
+  }
+  .benefit-card:hover .benefit-icon { transform: scale(1.1); }
+  .benefit-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .benefit-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .benefit-number {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+    transition: color 0.35s;
+  }
+  .benefit-card:hover .benefit-number { color: rgba(201,168,76,0.05); }
+
+  /* --- STUDIO EXPERIENCE --- */
+  .experience { padding: 0; overflow: hidden; }
+  .experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 700px;
+  }
+  .exp-image {
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+    filter: grayscale(15%) contrast(1.05);
+  }
+  .exp-image:hover img { transform: scale(1.03); }
+  .exp-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 70%, var(--black));
+    pointer-events: none;
+  }
+  .exp-content {
+    background: var(--surface);
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .exp-content h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 0.95;
+    margin-bottom: 2rem;
+  }
+  .exp-content h2 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .exp-content p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 420px;
+  }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(245,244,240,0.75);
+  }
+  .feature-list li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* --- PLANES --- */
+  .plans { padding: 8rem 4rem; background: var(--black); }
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 4rem;
+    background: var(--border);
+  }
+  .plan-card {
+    background: var(--surface);
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .plan-card:hover { background: #181818; }
+  .plan-featured {
+    background: var(--surface2);
+    border-top: 2px solid var(--gold);
+  }
+  .plan-featured::before {
+    content: 'MÁS POPULAR';
+    position: absolute;
+    top: 1.2rem; right: 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    background: rgba(201,168,76,0.12);
+    padding: 0.3rem 0.7rem;
+  }
+  .plan-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+  .plan-featured .plan-price { color: var(--gold); }
+  .plan-period {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.1em;
+  }
+  .plan-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 2rem;
+  }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; flex: 1; margin-bottom: 2.5rem; }
+  .plan-features li {
+    font-size: 0.88rem;
+    color: rgba(245,244,240,0.65);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    line-height: 1.5;
+  }
+  .plan-features li::before {
+    content: '✓';
+    color: var(--gold);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+  .plan-features li.unavailable {
+    opacity: 0.3;
+    text-decoration: line-through;
+  }
+  .plan-features li.unavailable::before { content: '—'; color: var(--muted); }
+  .btn-plan {
+    display: block;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.9rem;
+    border: 1px solid rgba(245,244,240,0.2);
+    color: var(--white);
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+    background: transparent;
+    width: 100%;
+  }
+  .btn-plan:hover { border-color: var(--white); background: rgba(245,244,240,0.04); }
+  .plan-featured .btn-plan {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+    font-weight: 600;
+  }
+  .plan-featured .btn-plan:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+  /* --- TESTIMONIOS --- */
+  .testimonials { padding: 8rem 4rem; overflow: hidden; }
+  .testimonials-track { position: relative; }
+  .testimonials-slider {
+    display: flex;
+    gap: 1.5px;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .testimonial-card {
+    flex-shrink: 0;
+    width: calc(33.333% - 1px);
+    background: var(--surface);
+    padding: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .t-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .t-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: grayscale(20%);
+    border: 2px solid var(--border);
+  }
+  .t-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .t-change {
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.08em;
+  }
+  .t-stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 1rem; }
+  .t-text {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    font-style: italic;
+  }
+  .slider-controls { display: flex; gap: 0.75rem; margin-top: 2.5rem; justify-content: flex-end; }
+  .slider-btn {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s;
+    font-size: 1.1rem;
+  }
+  .slider-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* --- GALERÍA --- */
+  .gallery { padding: 0 0 8rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 260px);
+    gap: 1.5px;
+  }
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%) contrast(1.05);
+    transition: transform 0.6s ease, filter 0.4s;
+  }
+  .gallery-item:hover img { transform: scale(1.06); filter: grayscale(0%) contrast(1); }
+  .gallery-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(11,11,11,0);
+    transition: background 0.3s;
+  }
+  .gallery-item:hover .gallery-item-overlay { background: rgba(11,11,11,0.2); }
+
+  /* --- CTA --- */
+  .cta-section {
+    position: relative;
+    padding: 10rem 4rem;
+    text-align: center;
+    overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&q=70');
+    background-size: cover;
+    background-position: center;
+    filter: blur(6px) brightness(0.25) grayscale(40%);
+    transform: scale(1.05);
+  }
+  .cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .cta-content h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.93;
+    margin-bottom: 1.5rem;
+  }
+  .cta-content h2 em { font-style: normal; color: var(--gold); }
+  .cta-content p {
+    color: rgba(245,244,240,0.6);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 4rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { color: var(--muted); font-size: 0.85rem; line-height: 1.6; max-width: 260px; }
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col p, .footer-col a {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.9;
+    display: block;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+    transition: all 0.25s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,244,240,0.2);
+  }
+
+  /* --- REVEAL ANIMATIONS --- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 1024px) {
+    .benefits-grid, .plans-grid { grid-template-columns: 1fr; }
+    .experience-grid { grid-template-columns: 1fr; }
+    .exp-image { height: 380px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 1; height: 320px; }
+    .gallery-item { height: 200px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .testimonial-card { width: calc(50% - 0.75px); }
+    .plans-grid .plan-card:nth-child(2) { order: -1; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 1.5rem 5rem; }
+    .benefits, .plans, .testimonials { padding: 5rem 1.5rem; }
+    .gallery { padding: 0 0 5rem; }
+    .cta-section { padding: 6rem 1.5rem; }
+    footer { padding: 3rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .testimonial-card { width: calc(100% - 0px); }
+    .trust-badges { gap: 1.5rem; }
+    .gallery-grid { grid-template-columns: repeat(2,1fr); }
+    .gallery-item:first-child { height: 220px; }
+    .gallery-item { height: 160px; }
+    .exp-content { padding: 3rem 1.5rem; }
+  }
+
+  /* Horizontal rule accent */
+  .accent-line {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo">SIALA<span> MALUCA</span></div>
+  <div class="nav-links">
+    <a href="#beneficios">Metodología</a>
+    <a href="#planes">Planes</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#reservar" class="btn-nav">Clase Gratis</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Buenos Aires · Training Center</p>
+    <h1>Transforma<br>tu cuerpo.<br><em>Construye</em><br>tu mejor versión.</h1>
+    <p class="hero-sub">Entrenamientos guiados, comunidad que impulsa y resultados reales — en un ambiente diseñado para vos.</p>
+    <div class="hero-btns">
+      <a href="#reservar" class="btn-primary">Reservar Clase Gratis</a>
+      <a href="#planes" class="btn-secondary">Ver Planes</a>
+    </div>
+    <div class="trust-badges">
+      <div class="badge">
+        <span class="badge-num">+500</span>
+        <span class="badge-label">Alumnos activos</span>
+      </div>
+      <div class="badge-divider"></div>
+      <div class="badge">
+        <span class="badge-num">4.9★</span>
+        <span class="badge-label">Calificación</span>
+      </div>
+      <div class="badge-divider"></div>
+      <div class="badge">
+        <span class="badge-num">100%</span>
+        <span class="badge-label">Resultados reales</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="benefits" id="beneficios">
+  <div class="reveal">
+    <p class="section-label">Por qué elegirnos</p>
+    <h2 class="display" style="font-size: clamp(2.5rem,5vw,4.5rem); max-width:600px; line-height:0.95;">
+      EL MÉTODO<br>QUE CAMBIA<br><span style="color:var(--gold);">TODO.</span>
+    </h2>
+  </div>
+  <div class="benefits-grid" style="margin-top:4rem;">
+    <div class="benefit-card reveal reveal-delay-1">
+      <span class="benefit-icon">🏋️</span>
+      <h3>Entrenamiento Personalizado</h3>
+      <p>Cada sesión está diseñada para tu cuerpo, tus objetivos y tu nivel. Nada genérico. Todo con propósito.</p>
+      <span class="benefit-number">01</span>
+    </div>
+    <div class="benefit-card reveal reveal-delay-2">
+      <span class="benefit-icon">👥</span>
+      <h3>Comunidad Motivadora</h3>
+      <p>Entrená rodeado de personas que se impulsan entre sí. El ambiente que te hace volver cada día.</p>
+      <span class="benefit-number">02</span>
+    </div>
+    <div class="benefit-card reveal reveal-delay-3">
+      <span class="benefit-icon">📈</span>
+      <h3>Seguimiento de Progreso</h3>
+      <p>Medimos y ajustamos cada semana. Ves los resultados en tiempo real y sabés exactamente cuánto avanzaste.</p>
+      <span class="benefit-number">03</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA DEL ESTUDIO -->
+<section class="experience">
+  <div class="experience-grid">
+    <div class="exp-image">
+      <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=900&q=80" alt="Siala Maluca interior">
+      <div class="exp-image-overlay"></div>
+    </div>
+    <div class="exp-content reveal">
+      <p class="section-label">El espacio</p>
+      <h2>Mucho más que<br><em>un gimnasio</em></h2>
+      <p>Siala Maluca es un espacio de alto rendimiento donde cada detalle fue pensado para maximizar tu experiencia y tus resultados.</p>
+      <ul class="feature-list">
+        <li>Ambiente exclusivo y sin distracciones</li>
+        <li>Atención personalizada en grupos reducidos</li>
+        <li>Equipamiento de última generación</li>
+        <li>Entrenadores certificados internacionalmente</li>
+        <li>Programa de nutrición complementario</li>
+        <li>Acceso a seguimiento digital de métricas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="plans" id="planes">
+  <div class="reveal">
+    <p class="section-label">Inversión en vos</p>
+    <h2 class="display" style="font-size:clamp(2.5rem,5vw,4.5rem); line-height:0.95;">
+      ELEGÍ TU<br><span style="color:var(--gold);">PLAN.</span>
+    </h2>
+  </div>
+  <div class="plans-grid">
+    <!-- PLAN INICIAL -->
+    <div class="plan-card reveal reveal-delay-1">
+      <p class="plan-name">Plan Inicial</p>
+      <div class="plan-price">$XXX</div>
+      <p class="plan-period">/ mes · ARS</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>8 sesiones por mes</li>
+        <li>Acceso en horarios regulares</li>
+        <li>Evaluación inicial</li>
+        <li>App de seguimiento</li>
+        <li class="unavailable">Nutrición personalizada</li>
+        <li class="unavailable">Clases grupales ilimitadas</li>
+      </ul>
+      <a href="#reservar" class="btn-plan">Comenzar</a>
+    </div>
+    <!-- PLAN PRO (featured) -->
+    <div class="plan-card plan-featured reveal reveal-delay-2">
+      <p class="plan-name">Plan Pro</p>
+      <div class="plan-price">$XXX</div>
+      <p class="plan-period">/ mes · ARS</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>12 sesiones por mes</li>
+        <li>Acceso prioritario de turnos</li>
+        <li>Evaluación mensual</li>
+        <li>App de seguimiento avanzada</li>
+        <li>Plan nutricional base</li>
+        <li class="unavailable">Coach dedicado exclusivo</li>
+      </ul>
+      <a href="#reservar" class="btn-plan">Comenzar</a>
+    </div>
+    <!-- PLAN PREMIUM -->
+    <div class="plan-card reveal reveal-delay-3">
+      <p class="plan-name">Plan Premium</p>
+      <div class="plan-price">$XXX</div>
+      <p class="plan-period">/ mes · ARS</p>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Sesiones ilimitadas</li>
+        <li>Acceso completo 24/5</li>
+        <li>Evaluación quincenal</li>
+        <li>App y análisis avanzado</li>
+        <li>Nutrición personalizada</li>
+        <li>Coach dedicado exclusivo</li>
+      </ul>
+      <a href="#reservar" class="btn-plan">Comenzar</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonials" id="testimonios">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3.5rem; flex-wrap:wrap; gap:1.5rem;">
+    <div class="reveal">
+      <p class="section-label">Resultados reales</p>
+      <h2 class="display" style="font-size:clamp(2.5rem,5vw,4.5rem); line-height:0.95;">
+        ELLOS YA<br><span style="color:var(--gold);">LO LOGRARON.</span>
+      </h2>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="prevBtn">&#8592;</button>
+      <button class="slider-btn" id="nextBtn">&#8594;</button>
+    </div>
+  </div>
+  <div class="testimonials-track" style="overflow:hidden;">
+    <div class="testimonials-slider" id="slider">
+      <!-- T1 -->
+      <div class="testimonial-card">
+        <div class="t-header">
+          <img class="t-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&q=80" alt="Martín">
+          <div>
+            <p class="t-name">Martín R.</p>
+            <p class="t-change">−12kg en 4 meses</p>
+          </div>
+        </div>
+        <p class="t-stars">★★★★★</p>
+        <p class="t-text">"Nunca creí que podría ser constante. Siala Maluca cambió eso. El ambiente, los profes, la metodología... todo es diferente a cualquier gimnasio que haya pisado."</p>
+      </div>
+      <!-- T2 -->
+      <div class="testimonial-card">
+        <div class="t-header">
+          <img class="t-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&q=80" alt="Valentina">
+          <div>
+            <p class="t-name">Valentina G.</p>
+            <p class="t-change">+8kg de músculo en 6 meses</p>
+          </div>
+        </div>
+        <p class="t-stars">★★★★★</p>
+        <p class="t-text">"Los resultados superaron mis expectativas. El seguimiento personalizado marca la diferencia. Cada semana sé exactamente en qué punto estoy."</p>
+      </div>
+      <!-- T3 -->
+      <div class="testimonial-card">
+        <div class="t-header">
+          <img class="t-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&q=80" alt="Lucas">
+          <div>
+            <p class="t-name">Lucas M.</p>
+            <p class="t-change">Corrió su primera maratón</p>
+          </div>
+        </div>
+        <p class="t-stars">★★★★★</p>
+        <p class="t-text">"Vine sin experiencia y hoy corrí 42km. La comunidad de Siala Maluca fue clave. Te empujan, te acompañan, y cuando llegás a la meta, festejan con vos."</p>
+      </div>
+      <!-- T4 -->
+      <div class="testimonial-card">
+        <div class="t-header">
+          <img class="t-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&q=80" alt="Camila">
+          <div>
+            <p class="t-name">Camila F.</p>
+            <p class="t-change">Redujo 20% de grasa corporal</p>
+          </div>
+        </div>
+        <p class="t-stars">★★★★★</p>
+        <p class="t-text">"La nutrición combinada con el entrenamiento aceleró todo. En tres meses logré lo que no pude en tres años yendo a un gimnasio común."</p>
+      </div>
+      <!-- T5 -->
+      <div class="testimonial-card">
+        <div class="t-header">
+          <img class="t-avatar" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&h=100&fit=crop&q=80" alt="Pablo">
+          <div>
+            <p class="t-name">Pablo S.</p>
+            <p class="t-change">Fuerza +60% en press</p>
+          </div>
+        </div>
+        <p class="t-stars">★★★★★</p>
+        <p class="t-text">"El nivel de los entrenadores es elite. Saben exactamente cómo trabajar cada músculo, cuándo descansar y cuándo empujar. Ciencia aplicada al cuerpo."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="gallery" id="galeria">
+  <div style="padding: 0 4rem 2rem;" class="reveal">
+    <p class="section-label">El espacio en imágenes</p>
+  </div>
+  <div class="gallery-grid" style="padding: 0;">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80" alt="Entrenamiento">
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=600&q=80" alt="Instalaciones">
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1571019613576-2b22c76fd955?w=600&q=80" alt="Clases grupales">
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=600&q=80" alt="Resultados">
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80" alt="Entrenamiento personal">
+      <div class="gallery-item-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="reservar">
+  <div class="cta-bg"></div>
+  <div class="cta-content reveal">
+    <p class="section-label" style="justify-content:center;">El momento es ahora</p>
+    <h2>Tu mejor<br>versión <em>empieza</em><br>hoy.</h2>
+    <p>Probá una clase gratuita sin compromiso. Conocé el espacio, el equipo y la metodología que está cambiando cuerpos en Buenos Aires.</p>
+    <a href="https://wa.me/541168664462?text=Hola!%20Quiero%20reservar%20mi%20clase%20gratuita%20en%20Siala Maluca%20Estudio" class="btn-primary" style="font-size:0.9rem; padding:1.1rem 3rem; display:inline-block;">
+      Reservar Clase Gratuita
+    </a>
+    <p style="margin-top:1.5rem; font-size:0.78rem; letter-spacing:0.1em; color:rgba(245,244,240,0.3); font-family:'Barlow Condensed', sans-serif; text-transform:uppercase;">Sin tarjeta de crédito · Sin compromiso</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">SIALA<span> MALUCA</span></div>
+      <p class="footer-tagline">Training Center premium en Buenos Aires. Transformamos cuerpos, construimos versiones mejores.</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/sialamaluca/" class="social-link" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <circle cx="12" cy="12" r="5"></circle>
+            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"></circle>
+          </svg>
+        </a>
+        <a href="https://wa.me/541168664462" class="social-link" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Horarios</h4>
+      <p>Lunes a Viernes</p>
+      <p>07:00 — 10:00 hs</p>
+      <p>12:30 — 14:30 hs</p>
+      <p>17:00 — 22:00 hs</p>
+      <p style="margin-top:0.5rem;">Sábados</p>
+      <p>10:00 — 13:00 hs</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <a href="https://wa.me/541168664462">WhatsApp: +54 11 6866-4462</a>
+      <a href="mailto:hola@sialamaluca.com.ar">hola@sialamaluca.com.ar</a>
+      <a href="#">Pinto 4462, CABA, Argentina</a>
+    </div>
+    <div class="footer-col">
+      <h4>Estudio</h4>
+      <a href="#beneficios">Metodología</a>
+      <a href="#planes">Planes y Precios</a>
+      <a href="#testimonios">Resultados</a>
+      <a href="#reservar">Clase Gratuita</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Siala Maluca. Todos los derechos reservados.</p>
+    <p>Diseñado con precisión · Buenos Aires, Argentina</p>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Testimonials slider
+  const slider = document.getElementById('slider');
+  const cards = slider.querySelectorAll('.testimonial-card');
+  let current = 0;
+
+  function getVisible() {
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
+  }
+
+  function updateSlider() {
+    const visible = getVisible();
+    const cardW = 100 / visible;
+    const offset = current * cardW;
+    slider.style.transform = `translateX(-${offset}%)`;
+    cards.forEach((c, i) => {
+      c.style.width = `calc(${cardW}% - 1px)`;
+    });
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    const visible = getVisible();
+    const max = cards.length - visible;
+    current = current < max ? current + 1 : 0;
+    updateSlider();
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', () => {
+    const visible = getVisible();
+    const max = cards.length - visible;
+    current = current > 0 ? current - 1 : max;
+    updateSlider();
+  });
+
+  window.addEventListener('resize', () => {
+    current = 0;
+    updateSlider();
+  });
+
+  updateSlider();
+
+  // Auto-slide
+  setInterval(() => {
+    const visible = getVisible();
+    const max = cards.length - visible;
+    current = current < max ? current + 1 : 0;
+    updateSlider();
+  }, 5000);
+
+  // Smooth number count up on hero badges
+  function countUp(el, target, suffix = '') {
+    let start = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        el.textContent = (suffix === '★' ? target.toFixed(1) : Math.floor(target)) + suffix;
+        clearInterval(timer);
+      } else {
+        el.textContent = (suffix === '★' ? start.toFixed(1) : Math.floor(start)) + suffix;
+      }
+    }, 16);
+  }
+
+  // Trigger count up when hero is visible
+  let counted = false;
+  const heroObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !counted) {
+      counted = true;
+      setTimeout(() => {
+        const nums = document.querySelectorAll('.badge-num');
+        countUp(nums[0], 500, '+');
+        countUp(nums[1], 4.9, '★');
+        countUp(nums[2], 100, '%');
+      }, 600);
+    }
+  });
+  heroObserver.observe(document.querySelector('.hero'));
+</script>
+</body>
+</html>
